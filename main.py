@@ -12,13 +12,23 @@ ENTRY = (
 )
 
 
+MAX_CHARS = 140  # kit gate: one line, 1-140 characters
+
+
 def validate(text: str) -> str:
+    """Return the entry line, refusing anything outside the gate."""
     if not text.strip():
         raise ValueError("entry must not be only white space")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be one line")
-    if not 1 <= len(text) <= 140:
-        raise ValueError(f"entry must be 1-140 characters, got {len(text)}")
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise ValueError(
+            f"entry must be 1-{MAX_CHARS} characters, got {len(text)}"
+        )
+    if not text.endswith("."):
+        raise ValueError("entry must end with a full stop")
+    if len(text.split()) < 5:
+        raise ValueError("entry is too short to land the punchline")
     text.encode("utf-8")  # raises if not encodable
     return text
 
