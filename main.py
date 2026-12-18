@@ -27,6 +27,10 @@ def validate(text: str) -> str:
         raise ValueError("entry must end with a full stop")
     if len(text.split()) < 5:
         raise ValueError("entry is too short to land the punchline")
+    if "'" not in text:
+        raise ValueError("entry must quote the bad advice itself")
+    if "wedged" not in text:
+        raise ValueError("entry must name the damage the advice caused")
     text.encode("utf-8")  # raises if not encodable
     return text
 
